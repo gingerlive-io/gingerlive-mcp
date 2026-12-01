@@ -8,7 +8,7 @@ import data from "./data/agent-data.json";
 import type { UsageSink } from "./usage";
 import { BRIEF_LANGUAGES, BRIEF_PLATFORMS, BRIEF_PRODUCTS, BUDGET_BRACKETS, type BriefSubmitter } from "./brief";
 
-export const SERVER_VERSION = "0.5.0";
+export const SERVER_VERSION = "0.5.1";
 
 /** Wrap a JSON-serializable value in the MCP text-result envelope. */
 const json = (value: unknown) => ({
@@ -267,7 +267,9 @@ export function registerGingerLive(server: McpServer, logUsage?: UsageSink, subm
           "Send only what the user told you and never invent or guess a value. If the name, company, work email or message is missing, ask the user instead of calling the tool. " +
           "Do not use it for streamer sign-ups (use get_streamer_program_info) or for questions the read-only tools can answer. Send at most one enquiry per conversation. " +
           "Returns status 'accepted' with a reference id, 'already_received' when GingerLive already has the same enquiry from the last 24 hours, or 'rejected' with a reason and the field to fix. GingerLive does not send the user an automatic reply.",
-        annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
+        // destructiveHint true: the enquiry is an irreversible send. Claude's directory asks
+        // for it on tools that modify data, and OpenAI's review rules for irreversible sends.
+        annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: true },
         inputSchema: {
           name: z.string().max(100).describe("Full name of the person at the advertiser who wants to be contacted."),
           company: z.string().max(100).describe("Advertiser, brand or agency name."),

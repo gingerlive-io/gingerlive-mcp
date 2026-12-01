@@ -27,6 +27,9 @@ interface Env {
   BRIEF_INTAKE_SECRET?: string;
   BRIEF_CLIENT_LIMITER?: RateLimit;
   BRIEF_GLOBAL_LIMITER?: RateLimit;
+  // Optional: the domain-verification token shown in OpenAI's plugin portal, served at
+  // /.well-known/openai-apps-challenge. Set with `wrangler secret put OPENAI_APPS_CHALLENGE`.
+  OPENAI_APPS_CHALLENGE?: string;
 }
 
 // Sessions without storage. Until Oct 2026 this ran on the Agents SDK's McpAgent, which
@@ -290,6 +293,18 @@ export default {
         websiteUrl: "https://gingerlive.io",
         remotes: [{ type: "streamable-http", url: "https://mcp.gingerlive.io/mcp" }],
       } : MCP_MANIFEST, { headers: jsonHeaders });
+    }
+
+    // OpenAI's plugin portal checks this URL for the exact token as plain text.
+    const openaiChallenge = env.OPENAI_APPS_CHALLENGE?.trim();
+    if (
+      url.pathname === "/.well-known/openai-apps-challenge" &&
+      openaiChallenge &&
+      (request.method === "GET" || request.method === "HEAD")
+    ) {
+      return new Response(openaiChallenge, {
+        headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" },
+      });
     }
 
     if (url.pathname === "/" || url.pathname === "") {
