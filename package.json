@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "GingerLive's public, read-only MCP server — livestream advertising data for AI assistants. Runs on Cloudflare Workers at mcp.gingerlive.io.",
+  "description": "GingerLive MCP server: read-only company tools plus an optional enquiry tool. Cloudflare Worker at mcp.gingerlive.io.",
   "scripts": {
     "dev": "wrangler dev",
     "start": "wrangler dev",

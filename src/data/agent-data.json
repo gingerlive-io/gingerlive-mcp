@@ -1,5 +1,5 @@
 {
-    "generatedAt": "2026-11-16T09:33:22+00:00",
+    "generatedAt": "2026-12-01T14:06:25+00:00",
     "source": "https://gingerlive.io",
     "company": {
         "name": "GingerLive",
@@ -17,18 +17,19 @@
             "P&G",
             "Samsung",
             "Dyson",
-            "Loreal",
+            "L'Oréal",
             "Mondelez",
             "KFC",
             "UIP",
             "Shake Shack",
             "Little Caesars",
+            "Domino's",
             "Bioderma",
             "Anker",
             "Turkcell",
             "Opet",
             "Yapı Kredi",
-            "Turknet",
+            "TurkNet",
             "Sahibinden.com",
             "S Sport Plus"
         ],
@@ -63,7 +64,7 @@
             "label": "Hours of livestreams watched monthly"
         },
         {
-            "value": "1000+",
+            "value": "1,000+",
             "label": "Streamer network"
         },
         {
@@ -113,9 +114,23 @@
         "~99% VTR"
     ],
     "kickAds": {
-        "market": "Turkey",
+        "market": "Worldwide",
+        "restrictedCountries": [
+            "Russia",
+            "Belarus",
+            "Zimbabwe",
+            "Burundi",
+            "Central African Republic",
+            "Democratic Republic of the Congo",
+            "Somalia",
+            "Iran",
+            "Cuba",
+            "Syria",
+            "North Korea",
+            "South Sudan"
+        ],
         "role": "Registered buying agency for KICK",
-        "summary": "GingerLive is a registered buying agency for KICK in Turkey. Book KICK's pre-roll, mid-roll and display inventory through us and run it alongside your in-stream campaign, with one point of contact from brief to final report.",
+        "summary": "GingerLive is a registered buying agency for KICK and books KICK Ads for advertisers worldwide. Book KICK's pre-roll, mid-roll and display inventory through us and run it alongside your in-stream campaign, with one point of contact from brief to final report.",
         "formats": [
             "Pre-roll",
             "Mid-roll",
@@ -123,8 +138,9 @@
         ],
         "servedBy": "KICK",
         "howBought": "Insertion order with KICK, placed and managed by GingerLive as buying agency",
+        "pageUrl": "https://gingerlive.io/kick-ads/",
         "moreInfoUrl": "https://gingerlive.io/resources/advertise-on-kick/",
-        "contactUrl": "https://gingerlive.io/brands/#contact"
+        "contactUrl": "https://gingerlive.io/kick-ads/#contact"
     },
     "caseStudies": [
         {
@@ -200,8 +216,12 @@
             "audience": "brands",
             "related": [
                 "twitch-advertising",
+                "livestream-advertising-platforms-compared",
                 "gen-z-advertising",
-                "esports-sponsorship"
+                "esports-sponsorship",
+                "livestream-advertising-vs-programmatic-video",
+                "livestream-advertising-vs-influencer-marketing",
+                "livestream-advertising-vs-podcast-advertising"
             ]
         },
         {
@@ -213,7 +233,8 @@
             "related": [
                 "twitch-advertising",
                 "livestream-advertising",
-                "twitch-vs-kick-vs-youtube-vs-tiktok"
+                "twitch-vs-kick-vs-youtube-vs-tiktok",
+                "livestream-advertising-platforms-compared"
             ]
         },
         {
@@ -237,6 +258,7 @@
             "related": [
                 "twitch-advertising",
                 "twitch-vs-kick-vs-youtube-vs-tiktok",
+                "livestream-advertising-platforms-compared",
                 "kick-partner-program"
             ]
         },
@@ -249,7 +271,21 @@
             "related": [
                 "livestreaming-statistics",
                 "twitch-advertising",
-                "advertise-on-kick"
+                "advertise-on-kick",
+                "livestream-advertising-platforms-compared"
+            ]
+        },
+        {
+            "slug": "livestream-advertising-platforms-compared",
+            "title": "Livestream Advertising Platforms Compared: Ways to Advertise on Twitch and Kick",
+            "url": "https://gingerlive.io/resources/livestream-advertising-platforms-compared/",
+            "description": "Platform ad products, in-stream networks and sponsorship marketplaces for Twitch and Kick, compared on coverage, buying, measurement and published pricing.",
+            "audience": "brands",
+            "related": [
+                "livestream-advertising-cost",
+                "twitch-vs-kick-vs-youtube-vs-tiktok",
+                "advertise-on-kick",
+                "in-stream-ad-network-vs-direct-sponsorship"
             ]
         },
         {
@@ -280,10 +316,11 @@
             "slug": "livestream-advertising-vs-influencer-marketing",
             "title": "Livestream Advertising vs Influencer Marketing",
             "url": "https://gingerlive.io/resources/livestream-advertising-vs-influencer-marketing/",
-            "description": "Livestream advertising vs influencer marketing: what you buy, how each is priced, measured and scaled, and when to use one, the other, or both.",
+            "description": "Livestream advertising vs influencer marketing: how each is bought, priced and measured, a use-case verdict, and what published deal prices show.",
             "audience": "brands",
             "related": [
                 "livestream-advertising",
+                "livestream-advertising-cost",
                 "in-stream-ad-network-vs-direct-sponsorship",
                 "streamer-sponsorships"
             ]
@@ -292,24 +329,26 @@
             "slug": "livestream-advertising-vs-programmatic-video",
             "title": "Livestream Advertising vs Programmatic Video Ads",
             "url": "https://gingerlive.io/resources/livestream-advertising-vs-programmatic-video/",
-            "description": "Livestream ads vs programmatic video (pre-roll, mid-roll, outstream): skippability, viewability, cookieless targeting, cost and when to use each.",
+            "description": "Livestream ads vs programmatic video: skippability, cookies, homepage sponsorship vs pre-roll, cost and a use-case verdict, with sources.",
             "audience": "brands",
             "related": [
                 "livestream-advertising",
                 "livestream-advertising-cost",
-                "gen-z-advertising"
+                "twitch-vs-kick-vs-youtube-vs-tiktok",
+                "livestream-advertising-vs-podcast-advertising"
             ]
         },
         {
             "slug": "livestream-advertising-vs-podcast-advertising",
             "title": "Livestream Advertising vs Podcast Advertising",
             "url": "https://gingerlive.io/resources/livestream-advertising-vs-podcast-advertising/",
-            "description": "Livestream vs podcast advertising compared on format, interactivity, targeting, measurement and cost, and when each is the better fit for your brand.",
+            "description": "Livestream vs podcast advertising compared on format, measurement and audience, with a use-case verdict and how streaming audio ads fit in.",
             "audience": "brands",
             "related": [
                 "livestream-advertising",
-                "gen-z-advertising",
-                "livestream-advertising-vs-influencer-marketing"
+                "livestream-advertising-vs-influencer-marketing",
+                "livestream-advertising-vs-programmatic-video",
+                "gen-z-advertising"
             ]
         },
         {
@@ -321,7 +360,22 @@
             "related": [
                 "streamer-sponsorships",
                 "twitch-advertising",
-                "livestream-advertising-vs-influencer-marketing"
+                "livestream-advertising-vs-influencer-marketing",
+                "livestream-advertising-platforms-compared",
+                "instreamly-alternatives"
+            ]
+        },
+        {
+            "slug": "instreamly-alternatives",
+            "title": "inStreamly Alternatives for Twitch and Kick Advertisers",
+            "url": "https://gingerlive.io/resources/instreamly-alternatives/",
+            "description": "inStreamly alternatives for Twitch and Kick ads: APIQ, PixelPact, GingerLive, StreamElements, Lurkit, Amazon Ads and KICK Ads, compared with sources.",
+            "audience": "brands",
+            "related": [
+                "livestream-advertising-platforms-compared",
+                "in-stream-ad-network-vs-direct-sponsorship",
+                "livestream-advertising-cost",
+                "advertise-on-kick"
             ]
         },
         {
@@ -380,7 +434,9 @@
             "audience": "streamers",
             "related": [
                 "how-to-make-money-streaming",
-                "twitch-advertising"
+                "kick-partner-program",
+                "twitch-advertising",
+                "in-stream-ad-network-vs-direct-sponsorship"
             ]
         },
         {

@@ -5,7 +5,7 @@
 Connect it to Claude, ChatGPT, Cursor or any MCP client and your assistant can answer questions about livestream advertising using GingerLive's own up-to-date data: ad formats, network reach, campaign case studies and the streamer monetization program.
 
 - **Endpoint (Streamable HTTP):** `https://mcp.gingerlive.io/mcp`
-- **Auth:** none (public, read-only data)
+- **Auth:** none (public data; one optional write tool for advertiser enquiries)
 - **Registry:** `io.gingerlive/mcp` in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.gingerlive/mcp)
 - **Docs:** [gingerlive.io/developers](https://gingerlive.io/developers/)
 
@@ -15,14 +15,15 @@ Connect it to Claude, ChatGPT, Cursor or any MCP client and your assistant can a
 
 | Tool | Returns |
 |---|---|
-| `get_company_overview` | What GingerLive is: positioning, streaming platforms, network stats, third-party measurement partners, contact links |
+| `get_company_overview` | What GingerLive is: positioning, streaming platforms, network stats, third-party measurement partners, its KICK Ads buying-agency service, contact links |
 | `get_network_stats` | Network reach and performance: streamer count, annual unique reach, monthly hours watched, ad view-through rate |
-| `list_ad_formats` | The livestream ad formats offered to brands, with descriptions and format badges (e.g. unskippable, adblock-safe) |
+| `list_ad_formats` | The livestream ad formats offered to brands, with descriptions and format badges (e.g. unskippable, adblock-safe), plus KICK Ads, which GingerLive books worldwide as a registered buying agency for KICK |
 | `list_case_studies` | Campaign case studies, each with a short excerpt and link |
 | `get_case_study` | The full write-up of one case study, by slug |
 | `get_streamer_program_info` | How streamers join and earn: cost, how it works, supported platforms, sign-up link |
+| `submit_campaign_brief` | Sends an advertiser enquiry to GingerLive's sales team, only after the user has seen and agreed to what will be sent. Offered only on the hosted server when its intake is configured |
 
-Every tool also accepts an optional `intent` string: one sentence on what the user is trying to do, with no personal data. The hosted server logs each tool call (tool, arguments, intent, session id, client name, country, user agent; no IP addresses) to improve what it can answer, and deletes logs after 12 months. See [gingerlive.io/privacy](https://gingerlive.io/privacy/).
+Every tool also accepts an optional `intent` string: one sentence on what the user is trying to do, with no personal data. The hosted server logs each tool call (tool, arguments, intent, session id, client name, country, user agent; no IP addresses) to improve what it can answer, and deletes logs after 12 months. For `submit_campaign_brief` it logs only that a submission happened and its outcome, never the submitted fields. See [gingerlive.io/privacy](https://gingerlive.io/privacy/).
 
 ### Resources
 

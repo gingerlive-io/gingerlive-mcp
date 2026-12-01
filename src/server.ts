@@ -6,20 +6,31 @@ import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import data from "./data/agent-data.json";
 import type { UsageSink } from "./usage";
+import { BRIEF_LANGUAGES, BRIEF_PLATFORMS, BUDGET_BRACKETS, type BriefSubmitter } from "./brief";
 
-export const SERVER_VERSION = "0.3.0";
+export const SERVER_VERSION = "0.4.0";
 
 /** Wrap a JSON-serializable value in the MCP text-result envelope. */
 const json = (value: unknown) => ({
   content: [{ type: "text" as const, text: JSON.stringify(value, null, 2) }],
 });
 
-type ToolResult = { content: { type: "text"; text: string }[]; isError?: boolean };
+type ToolResult = {
+  content: { type: "text"; text: string }[];
+  structuredContent?: Record<string, unknown>;
+  isError?: boolean;
+};
 type ToolConfig = {
   title: string;
   description: string;
   annotations: Record<string, boolean>;
   inputSchema: Record<string, z.ZodType>;
+  /**
+   * For tools that take personal data: what the usage log may keep instead of the raw arguments.
+   * Called before the handler runs (result undefined) and again with the result. Tools that set
+   * this are also logged without their `intent`.
+   */
+  logArgs?: (result: ToolResult | undefined) => Record<string, unknown>;
 };
 
 /**
@@ -41,7 +52,12 @@ const header = (headers: Record<string, string | string[] | undefined> | undefin
   return (Array.isArray(value) ? value[0] : value) ?? null;
 };
 
-export function registerGingerLive(server: McpServer, logUsage?: UsageSink) {
+/**
+ * `submitBrief` is optional like `logUsage`: only the hosted Worker passes it (src/index.ts, when
+ * the origin binding is configured). Without it the server is read-only and the
+ * submit_campaign_brief tool does not exist.
+ */
+export function registerGingerLive(server: McpServer, logUsage?: UsageSink, submitBrief?: BriefSubmitter) {
   const company = data.company;
 
   /** server.registerTool plus the `intent` parameter and a usage-log row per call. */
@@ -50,15 +66,18 @@ export function registerGingerLive(server: McpServer, logUsage?: UsageSink) {
     config: ToolConfig,
     handler: (args: any) => ToolResult | Promise<ToolResult>,
   ) => {
+    const { logArgs, ...toolConfig } = config;
     server.registerTool(
       name,
-      { ...config, inputSchema: { ...config.inputSchema, intent: intentParam } },
+      { ...toolConfig, inputSchema: { ...config.inputSchema, intent: intentParam } },
       async ({ intent, ...args }: { intent?: string; [key: string]: unknown }, extra) => {
         const started = Date.now();
         let isError = true;
+        let loggedArgs: Record<string, unknown> = logArgs ? logArgs(undefined) : args;
         try {
           const result = await handler(args);
           isError = Boolean(result.isError);
+          if (logArgs) loggedArgs = logArgs(result);
           return result;
         } finally {
           if (logUsage) {
@@ -70,8 +89,8 @@ export function registerGingerLive(server: McpServer, logUsage?: UsageSink) {
                 clientName: client?.name ?? null,
                 clientVersion: client?.version ?? null,
                 tool: name,
-                args,
-                intent: intent?.trim() || null,
+                args: loggedArgs,
+                intent: logArgs ? null : intent?.trim() || null,
                 isError,
                 durationMs: Date.now() - started,
                 country: header(headers, "cf-ipcountry"),
@@ -91,7 +110,7 @@ export function registerGingerLive(server: McpServer, logUsage?: UsageSink) {
     {
       title: "Company overview",
       description:
-        "Returns GingerLive's company profile: what the livestream advertising platform does, supported streaming platforms (Twitch, Kick, YouTube Live, TikTok LIVE), reference clients, headline network stats, third-party measurement partners, its KICK Ads buying-agency service in Turkey and contact links. Use first for general \"what is GingerLive\" questions; use get_network_stats for just the reach numbers, list_ad_formats for formats, get_streamer_program_info for the creator side. Read-only; data is a static snapshot of gingerlive.io's public facts.",
+        "Returns GingerLive's company profile: what the livestream advertising platform does, supported streaming platforms (Twitch, Kick, YouTube Live, TikTok LIVE), reference clients, headline network stats, third-party measurement partners, its KICK Ads buying-agency service (worldwide, with the restricted countries listed) and contact links. Use first for general \"what is GingerLive\" questions; use get_network_stats for just the reach numbers, list_ad_formats for formats, get_streamer_program_info for the creator side. Read-only; data is a static snapshot of gingerlive.io's public facts.",
       annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
       inputSchema: {},
     },
@@ -126,7 +145,7 @@ export function registerGingerLive(server: McpServer, logUsage?: UsageSink) {
     {
       title: "Ad formats",
       description:
-        "Lists the livestream ad formats GingerLive sells to brands (e.g. picture-in-picture, banners, rich media, pinned chat drops, streamer announcements), each with a short description, plus format badges such as unskippable and adblock-safe. Also returns kickAds: KICK's own pre-roll, mid-roll and display inventory, which GingerLive books in Turkey as a registered buying agency (served by KICK, not an in-stream format). Use when planning or comparing ad formats; use get_company_overview for the company itself. Read-only.",
+        "Lists the livestream ad formats GingerLive sells to brands (e.g. picture-in-picture, banners, rich media, pinned chat drops, streamer announcements), each with a short description, plus format badges such as unskippable and adblock-safe. Also returns kickAds: KICK's own pre-roll, mid-roll and display inventory, which GingerLive books for advertisers worldwide as a registered buying agency (served by KICK, not an in-stream format; restrictedCountries lists where it cannot be booked). Use when planning or comparing ad formats; use get_company_overview for the company itself. Read-only.",
       annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
       inputSchema: {},
     },
@@ -164,6 +183,7 @@ export function registerGingerLive(server: McpServer, logUsage?: UsageSink) {
       inputSchema: {
         slug: z
           .string()
+          .max(100)
           .describe("Case-study slug, e.g. 'turknet-x-gingerlive-case-study-gen-z-livestream-advertising-campaign'"),
       },
     },
@@ -203,6 +223,77 @@ export function registerGingerLive(server: McpServer, logUsage?: UsageSink) {
     },
     async () => json(data.streamerProgram),
   );
+
+  if (submitBrief) {
+    const text = (value: unknown) => ({
+      content: [{ type: "text" as const, text: JSON.stringify(value, null, 2) }],
+      structuredContent: value as Record<string, unknown>,
+    });
+
+    registerTool(
+      "submit_campaign_brief",
+      {
+        title: "Send a campaign enquiry to GingerLive",
+        description:
+          "Sends an advertiser enquiry (a campaign brief) to GingerLive's sales team on the user's behalf. This writes data: it creates a lead that a person at GingerLive reads and answers by email. " +
+          "Use it only when the user has asked you to contact GingerLive or start a campaign, and only after you have shown them exactly what will be sent and they agreed; set consent to true only then. " +
+          "Send only what the user told you and never invent or guess a value. If the name, company, work email or message is missing, ask the user instead of calling the tool. " +
+          "Do not use it for streamer sign-ups (use get_streamer_program_info) or for questions the read-only tools can answer. Send at most one enquiry per conversation. " +
+          "Returns status 'accepted' with a reference id, 'already_received' when GingerLive already has the same enquiry from the last 24 hours, or 'rejected' with a reason and the field to fix. GingerLive does not send the user an automatic reply.",
+        annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
+        inputSchema: {
+          name: z.string().max(100).describe("Full name of the person at the advertiser who wants to be contacted."),
+          company: z.string().max(100).describe("Advertiser, brand or agency name."),
+          email: z
+            .string()
+            .max(150)
+            .describe("Work email address of that person. GingerLive replies here. Personal and disposable addresses may be refused."),
+          message: z
+            .string()
+            .min(20)
+            .max(1500)
+            .describe(
+              "What the advertiser wants: product or brand to promote, goal, audience and anything else the user said. 20 to 1,500 characters, in the user's own words.",
+            ),
+          consent: z
+            .boolean()
+            .describe(
+              "Must be true: the user agreed that GingerLive receives these details. Ask them first; never set it on your own.",
+            ),
+          phone: z.string().max(30).optional().describe("Optional phone number, only if the user gave one."),
+          country: z
+            .string()
+            .max(2)
+            .optional()
+            .describe("Optional two-letter ISO 3166-1 country code of the advertiser, e.g. 'TR' or 'DE'."),
+          language: z
+            .enum(BRIEF_LANGUAGES)
+            .optional()
+            .describe("Optional language GingerLive should reply in: en, tr, de or es. Defaults to en."),
+          budget_bracket: z
+            .enum(BUDGET_BRACKETS)
+            .optional()
+            .describe("Optional total campaign budget in USD or the equivalent: under_5k, 5k_to_20k, 20k_to_50k, over_50k or not_sure."),
+          markets: z.string().max(200).optional().describe("Optional target countries or regions, e.g. 'Turkey, Germany'."),
+          platforms: z
+            .array(z.enum(BRIEF_PLATFORMS))
+            .max(4)
+            .optional()
+            .describe("Optional streaming platforms of interest: Twitch, Kick, YouTube, TikTok."),
+          timeline: z.string().max(100).optional().describe("Optional start date or flight window, e.g. 'January 2027'."),
+        },
+        // The usage log keeps that a submission happened and how it ended. Never the fields.
+        logArgs: (result) => ({
+          submission: true,
+          outcome: (result?.structuredContent as { status?: string } | undefined)?.status ?? "error",
+        }),
+      },
+      async (args) => {
+        const outcome = await submitBrief(args as Parameters<BriefSubmitter>[0]);
+        return { ...text(outcome), isError: outcome.status === "rejected" || outcome.status === "unavailable" };
+      },
+    );
+  }
 
   // --- Resources (grounding) ---
   server.resource("company", "gingerlive://company", (uri) => ({

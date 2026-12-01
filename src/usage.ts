@@ -6,6 +6,9 @@
  * version, Cloudflare's country code, the tool arguments, and the optional `intent`
  * sentence the assistant supplies. Logging is best-effort: a failed write never breaks
  * a tool call, and when no sink is configured (stdio, public repo builds) it is a no-op.
+ *
+ * Tools that take personal data (submit_campaign_brief) log `{ submission: true, outcome }` as
+ * `args` and no `intent`, never the submitted fields (see logArgs in src/server.ts).
  */
 
 export interface UsageEvent {
@@ -35,7 +38,7 @@ export const d1Sink =
       )
       .bind(
         new Date().toISOString(),
-        e.sessionId,
+        e.sessionId?.slice(0, 128) ?? null,
         e.clientName,
         e.clientVersion,
         e.tool,
@@ -44,7 +47,7 @@ export const d1Sink =
         e.isError ? 1 : 0,
         e.durationMs,
         e.country,
-        e.userAgent,
+        e.userAgent?.slice(0, 256) ?? null,
       )
       .run();
   };

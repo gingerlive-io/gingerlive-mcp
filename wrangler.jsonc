@@ -29,6 +29,20 @@
       "migrations_dir": "migrations"
     }
   ],
+  // Rate limits for submit_campaign_brief (src/brief.ts). Counters live in memory per
+  // Cloudflare location and are approximate; the origin enforces a database-backed daily cap.
+  // Keys are hashes that are never stored. Assistant platforms share egress addresses, so the
+  // per-client limit is deliberately loose. namespace_id only has to be unique in the account.
+  "ratelimits": [
+    { "name": "BRIEF_CLIENT_LIMITER", "namespace_id": "7301", "simple": { "limit": 5, "period": 60 } },
+    { "name": "BRIEF_GLOBAL_LIMITER", "namespace_id": "7302", "simple": { "limit": 10, "period": 60 } }
+  ],
+
+  // submit_campaign_brief is offered only when two Worker secrets exist as well
+  // (set with `wrangler secret put`; locally in the git-ignored .dev.vars):
+  //   BRIEF_INTAKE_URL     GingerLive's origin intake endpoint
+  //   BRIEF_INTAKE_SECRET  the shared secret that endpoint expects
+
   // Daily usage-log retention cleanup (scheduled() in src/index.ts).
   "triggers": { "crons": ["17 3 * * *"] },
 
