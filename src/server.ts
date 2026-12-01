@@ -6,9 +6,9 @@ import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import data from "./data/agent-data.json";
 import type { UsageSink } from "./usage";
-import { BRIEF_LANGUAGES, BRIEF_PLATFORMS, BUDGET_BRACKETS, type BriefSubmitter } from "./brief";
+import { BRIEF_LANGUAGES, BRIEF_PLATFORMS, BRIEF_PRODUCTS, BUDGET_BRACKETS, type BriefSubmitter } from "./brief";
 
-export const SERVER_VERSION = "0.4.0";
+export const SERVER_VERSION = "0.5.0";
 
 /** Wrap a JSON-serializable value in the MCP text-result envelope. */
 const json = (value: unknown) => ({
@@ -59,6 +59,18 @@ const header = (headers: Record<string, string | string[] | undefined> | undefin
  */
 export function registerGingerLive(server: McpServer, logUsage?: UsageSink, submitBrief?: BriefSubmitter) {
   const company = data.company;
+  const kick = data.kickAds;
+  // The short form other tools return; get_kick_ads_info and gingerlive://kick-ads carry the full facts.
+  const kickAdsSummary = {
+    role: kick.role,
+    market: kick.market,
+    summary: kick.summary,
+    formats: kick.formats.map((f) => f.title),
+    pricing: kick.pricing,
+    restrictedCountries: kick.restrictedCountries,
+    pageUrl: kick.pageUrl,
+    details: "Call get_kick_ads_info for formats, audience, targeting, brand safety, process and FAQ.",
+  };
 
   /** server.registerTool plus the `intent` parameter and a usage-log row per call. */
   const registerTool = (
@@ -110,7 +122,7 @@ export function registerGingerLive(server: McpServer, logUsage?: UsageSink, subm
     {
       title: "Company overview",
       description:
-        "Returns GingerLive's company profile: what the livestream advertising platform does, supported streaming platforms (Twitch, Kick, YouTube Live, TikTok LIVE), reference clients, headline network stats, third-party measurement partners, its KICK Ads buying-agency service (worldwide, with the restricted countries listed) and contact links. Use first for general \"what is GingerLive\" questions; use get_network_stats for just the reach numbers, list_ad_formats for formats, get_streamer_program_info for the creator side. Read-only; data is a static snapshot of gingerlive.io's public facts.",
+        "Returns GingerLive's company profile: what the livestream advertising platform does, supported streaming platforms (Twitch, Kick, YouTube Live, TikTok LIVE), reference clients, headline network stats, third-party measurement partners, a summary of its KICK Ads buying-agency service (worldwide, with the restricted countries listed) and contact links. Use first for general \"what is GingerLive\" questions; use get_network_stats for just the reach numbers, list_ad_formats for formats, get_kick_ads_info for buying KICK Ads, get_streamer_program_info for the creator side. Read-only; data is a static snapshot of gingerlive.io's public facts.",
       annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
       inputSchema: {},
     },
@@ -122,7 +134,7 @@ export function registerGingerLive(server: McpServer, logUsage?: UsageSink, subm
         clients: company.clients ?? [],
         networkStats: data.networkStats,
         measurement: data.measurement,
-        kickAds: data.kickAds,
+        kickAds: kickAdsSummary,
         contactEmail: company.contactEmail,
         links: company.links,
       }),
@@ -145,11 +157,26 @@ export function registerGingerLive(server: McpServer, logUsage?: UsageSink, subm
     {
       title: "Ad formats",
       description:
-        "Lists the livestream ad formats GingerLive sells to brands (e.g. picture-in-picture, banners, rich media, pinned chat drops, streamer announcements), each with a short description, plus format badges such as unskippable and adblock-safe. Also returns kickAds: KICK's own pre-roll, mid-roll and display inventory, which GingerLive books for advertisers worldwide as a registered buying agency (served by KICK, not an in-stream format; restrictedCountries lists where it cannot be booked). Use when planning or comparing ad formats; use get_company_overview for the company itself. Read-only.",
+        "Lists the livestream ad formats GingerLive sells to brands (e.g. picture-in-picture, banners, rich media, pinned chat drops, streamer announcements), each with a short description, plus format badges such as unskippable and adblock-safe. Also returns a kickAds summary: KICK's own video, display and native ads, which GingerLive books for advertisers worldwide as a registered buying agency (served by KICK, not an in-stream format). Use when planning or comparing ad formats; use get_kick_ads_info for the KICK Ads details and get_company_overview for the company itself. Read-only.",
       annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
       inputSchema: {},
     },
-    async () => json({ formats: data.adFormats, badges: data.adFormatBadges, kickAds: data.kickAds }),
+    async () => json({ formats: data.adFormats, badges: data.adFormatBadges, kickAds: kickAdsSummary }),
+  );
+
+  registerTool(
+    "get_kick_ads_info",
+    {
+      title: "KICK Ads: buy Kick advertising through GingerLive",
+      description:
+        "Returns how to buy KICK Ads, Kick's own video, display and native ads, through GingerLive, a registered buying agency for KICK that books them for advertisers and agencies worldwide: " +
+        "formats (6/15/30-second pre-roll, mid-roll and post-roll video, homepage takeover and category masthead display, native stream cards), Kick audience figures, targeting options, " +
+        "brand-suitability tiers and safety controls, the pricing model (CPM; rates differ by market and are not published), how a booking runs, FAQ, the countries where KICK Ads are restricted, and the page and brief links. " +
+        "Use when the user asks about advertising on Kick, buying Kick ads, or Kick's ad formats, targeting, brand safety or prices. To send an enquiry, use submit_campaign_brief with products ['kick_ads']. Read-only.",
+      annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+      inputSchema: {},
+    },
+    async () => json(kick),
   );
 
   registerTool(
@@ -236,7 +263,7 @@ export function registerGingerLive(server: McpServer, logUsage?: UsageSink, subm
         title: "Send a campaign enquiry to GingerLive",
         description:
           "Sends an advertiser enquiry (a campaign brief) to GingerLive's sales team on the user's behalf. This writes data: it creates a lead that a person at GingerLive reads and answers by email. " +
-          "Use it only when the user has asked you to contact GingerLive or start a campaign, and only after you have shown them exactly what will be sent and they agreed; set consent to true only then. " +
+          "Use it only when the user has asked you to contact GingerLive or start a campaign (including buying KICK Ads), and only after you have shown them exactly what will be sent and they agreed; set consent to true only then. " +
           "Send only what the user told you and never invent or guess a value. If the name, company, work email or message is missing, ask the user instead of calling the tool. " +
           "Do not use it for streamer sign-ups (use get_streamer_program_info) or for questions the read-only tools can answer. Send at most one enquiry per conversation. " +
           "Returns status 'accepted' with a reference id, 'already_received' when GingerLive already has the same enquiry from the last 24 hours, or 'rejected' with a reason and the field to fix. GingerLive does not send the user an automatic reply.",
@@ -281,6 +308,15 @@ export function registerGingerLive(server: McpServer, logUsage?: UsageSink, subm
             .optional()
             .describe("Optional streaming platforms of interest: Twitch, Kick, YouTube, TikTok."),
           timeline: z.string().max(100).optional().describe("Optional start date or flight window, e.g. 'January 2027'."),
+          products: z
+            .array(z.enum(BRIEF_PRODUCTS))
+            .max(3)
+            .optional()
+            .describe(
+              "Optional GingerLive products the user is asking about: in_stream (ads inside creators' streams on Twitch, Kick, YouTube and TikTok), " +
+                "kick_ads (KICK's own video, display and native ads, booked by GingerLive as a registered buying agency for KICK), " +
+                "esports_moments (sponsor moments on esports broadcasts). Only what the user said.",
+            ),
         },
         // The usage log keeps that a submission happened and how it ended. Never the fields.
         logArgs: (result) => ({
@@ -298,6 +334,10 @@ export function registerGingerLive(server: McpServer, logUsage?: UsageSink, subm
   // --- Resources (grounding) ---
   server.resource("company", "gingerlive://company", (uri) => ({
     contents: [{ uri: uri.href, mimeType: "application/json", text: JSON.stringify(data.company, null, 2) }],
+  }));
+
+  server.resource("kick-ads", "gingerlive://kick-ads", (uri) => ({
+    contents: [{ uri: uri.href, mimeType: "application/json", text: JSON.stringify(kick, null, 2) }],
   }));
 
   server.resource("guides", "gingerlive://guides", (uri) => ({
@@ -339,8 +379,40 @@ export function registerGingerLive(server: McpServer, logUsage?: UsageSink, subm
               (budget ? ` Budget: ${budget}.` : "") +
               " Use the GingerLive tools: get_company_overview and get_network_stats for reach and" +
               " measurement context, list_ad_formats for the format options, and list_case_studies" +
-              " (then get_case_study) for comparable results. Then recommend a format mix and next" +
+              " (then get_case_study) for comparable results. If Kick matters, also call get_kick_ads_info:" +
+              " GingerLive books KICK's own ads as a registered buying agency for KICK. Then recommend a format mix and next" +
               " steps, and note that a brief can be started at https://gingerlive.io/brands/#contact.",
+          },
+        },
+      ],
+    }),
+  );
+
+  server.registerPrompt(
+    "buy_kick_ads",
+    {
+      title: "Buy KICK Ads",
+      description:
+        "Guide the assistant to scope a KICK Ads campaign (Kick's own video, display and native ads) booked through GingerLive, a registered buying agency for KICK.",
+      argsSchema: {
+        markets: z.string().optional().describe("Target countries or regions, e.g. 'United States, Mexico'"),
+        budget: z.string().optional().describe("Approximate budget or range (optional)"),
+      },
+    },
+    async ({ markets, budget }) => ({
+      messages: [
+        {
+          role: "user",
+          content: {
+            type: "text",
+            text:
+              "Help me plan a KICK Ads campaign through GingerLive." +
+              (markets ? ` Markets: ${markets}.` : "") +
+              (budget ? ` Budget: ${budget}.` : "") +
+              " Call get_kick_ads_info for the formats, audience, targeting, brand-suitability tiers, pricing model and" +
+              " restricted countries. Recommend formats and targeting for my goal, and explain that KICK Ads are priced on" +
+              " CPM with rates that differ by market. When I am ready, offer to send an enquiry with submit_campaign_brief" +
+              " (products ['kick_ads']) after showing me what will be sent, or point me to https://gingerlive.io/kick-ads/#contact.",
           },
         },
       ],

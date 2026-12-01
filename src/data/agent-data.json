@@ -1,5 +1,5 @@
 {
-    "generatedAt": "2026-12-01T14:06:25+00:00",
+    "generatedAt": "2026-12-01T14:28:21+00:00",
     "source": "https://gingerlive.io",
     "company": {
         "name": "GingerLive",
@@ -130,14 +130,185 @@
             "South Sudan"
         ],
         "role": "Registered buying agency for KICK",
-        "summary": "GingerLive is a registered buying agency for KICK and books KICK Ads for advertisers worldwide. Book KICK's pre-roll, mid-roll and display inventory through us and run it alongside your in-stream campaign, with one point of contact from brief to final report.",
-        "formats": [
-            "Pre-roll",
-            "Mid-roll",
-            "Display"
-        ],
+        "summary": "GingerLive is a registered buying agency for KICK and books KICK Ads for advertisers and agencies worldwide. We place the insertion order with KICK, plan the campaign with you and stay your point of contact from brief to final report.",
         "servedBy": "KICK",
         "howBought": "Insertion order with KICK, placed and managed by GingerLive as buying agency",
+        "pricing": "KICK Ads are priced on CPM, and rates differ by market.",
+        "formats": [
+            {
+                "title": "Video ads",
+                "description": "6, 15 and 30-second spots, served into the stream: pre-roll on VODs, mid-roll in the live player and post-roll on both. Full-screen and sound-on."
+            },
+            {
+                "title": "Display ads",
+                "description": "Homepage banner takeover and category masthead. Full-width placements, bought on CPM or as 100% share of voice, geo-targeted."
+            },
+            {
+                "title": "Native ads",
+                "description": "Your campaign styled as a stream card in the homepage grid or inside a category, as a static image or a 15-second video with a clear ad label."
+            }
+        ],
+        "audience": [
+            {
+                "value": "100M+",
+                "label": "Users on Kick"
+            },
+            {
+                "value": "81.7%",
+                "label": "Of the audience is aged 18 to 34, against 20% for linear TV"
+            },
+            {
+                "value": "5.1B",
+                "label": "Hours watched on Kick in 2025"
+            },
+            {
+                "value": "26,000+",
+                "label": "Chat messages per minute"
+            }
+        ],
+        "targeting": [
+            {
+                "dimension": "Geo",
+                "options": "Country and region"
+            },
+            {
+                "dimension": "Device",
+                "options": "Web and mobile web"
+            },
+            {
+                "dimension": "Age",
+                "options": "18-24, 25-34, 35-44, 45-54, 55+"
+            },
+            {
+                "dimension": "Gender",
+                "options": "Male, female"
+            },
+            {
+                "dimension": "Streamers",
+                "options": "Selected channels only"
+            },
+            {
+                "dimension": "Category",
+                "options": "Stream and category tags"
+            },
+            {
+                "dimension": "Genre",
+                "options": "RP, fighting, racing, survival and more"
+            },
+            {
+                "dimension": "Interests",
+                "options": "Behavioural segments across Kick tags"
+            },
+            {
+                "dimension": "18+ filtering",
+                "options": "18+ streams and categories in or out"
+            },
+            {
+                "dimension": "IAB categories",
+                "options": "Tier 1 clusters, programmatic only"
+            }
+        ],
+        "brandSafety": {
+            "suitabilityTiers": [
+                {
+                    "name": "Limited",
+                    "rating": "G-PG",
+                    "description": "G to PG rated games and categories. No IRL, Just Chatting or mature themes."
+                },
+                {
+                    "name": "Standard",
+                    "rating": "M · default",
+                    "description": "Everyday gaming and streaming with mild to moderate themes. The default for most advertisers."
+                },
+                {
+                    "name": "Expanded",
+                    "rating": "M-MA",
+                    "description": "Adds M to MA rated game categories for advertisers comfortable with more intensity."
+                },
+                {
+                    "name": "Restricted",
+                    "rating": "18+",
+                    "description": "18+ content, for select advertisers in select countries, sold direct only."
+                }
+            ],
+            "controls": [
+                "70+ content classifiers check every stream every 60 seconds",
+                "Real-time chat moderation removes hate speech and slurs before viewers see them",
+                "Every user report is reviewed by a person",
+                "Streams with active moderation actions are removed from ad inventory automatically",
+                "Invalid traffic is filtered in real time at the ad server, with a trust score for each user"
+            ]
+        },
+        "process": [
+            {
+                "step": "Send the brief",
+                "description": "Target market, audience, budget, flight dates and the formats you want."
+            },
+            {
+                "step": "Get a proposal",
+                "description": "Recommended formats, targeting and a media plan for your brief, prepared with KICK."
+            },
+            {
+                "step": "Sign the order",
+                "description": "The campaign is booked on a KICK insertion order."
+            },
+            {
+                "step": "Launch and report",
+                "description": "KICK's ad operations team sets up and serves the campaign. Reports cover impressions, clicks, CTR, viewability and video completion rate."
+            }
+        ],
+        "whyGingerLive": [
+            {
+                "title": "One contact",
+                "description": "We handle the brief, the proposal, the insertion order and the reporting, so your team talks to one agency."
+            },
+            {
+                "title": "Inside the stream as well",
+                "description": "GingerLive also runs in-stream ads inside the broadcasts of 1,000+ streamers on Kick, Twitch, YouTube and TikTok. Every viewer of a channel sees them, subscribers included, and Streamsense times them to moments on stream."
+            },
+            {
+                "title": "Built for agencies",
+                "description": "Media agencies book KICK Ads for their clients through GingerLive and plan them next to Twitch, YouTube and TikTok campaigns."
+            }
+        ],
+        "faq": [
+            {
+                "question": "What are KICK Ads?",
+                "answer": "KICK Ads are Kick's own video, display and native ads. Kick opened the platform to advertisers on 7 August 2026, and direct campaigns are booked on a KICK insertion order."
+            },
+            {
+                "question": "Who can buy KICK Ads through GingerLive?",
+                "answer": "Advertisers and agencies worldwide. GingerLive is a registered buying agency for KICK: it places the insertion order with KICK, books the inventory and manages the campaign from brief to final report, while KICK serves the ads."
+            },
+            {
+                "question": "How much do KICK Ads cost?",
+                "answer": "KICK Ads are priced on CPM, and rates differ by market. Send a brief with your markets, formats and budget, and the proposal gives the rate."
+            },
+            {
+                "question": "Which KICK Ads formats can I book?",
+                "answer": "Video ads (6, 15 and 30-second pre-roll, mid-roll and post-roll), display ads (homepage takeover and category masthead) and native ads (stream cards in the homepage or category grid)."
+            },
+            {
+                "question": "How can KICK Ads be targeted?",
+                "answer": "By country and region, device, age, gender, selected streamers, category and stream tags, genre, interests and 18+ filtering, all combinable. IAB category targeting is available for programmatic buys."
+            },
+            {
+                "question": "Are KICK Ads brand safe?",
+                "answer": "Advertisers pick a suitability tier, from Limited (G to PG content only) to Restricted (18+, direct only). 70+ content classifiers check every stream every 60 seconds, and streams with active moderation actions leave ad inventory automatically."
+            },
+            {
+                "question": "Can I buy KICK Ads programmatically?",
+                "answer": "Yes. KICK sells programmatic guaranteed, private marketplace and open-auction deals next to direct insertion orders. Add your DSP to the brief and we set the route with KICK."
+            },
+            {
+                "question": "Is GingerLive part of Kick?",
+                "answer": "No. GingerLive is a livestream advertising company and a registered buying agency for KICK. It books KICK Ads on behalf of advertisers and agencies."
+            },
+            {
+                "question": "Do Kick subscribers see KICK Ads?",
+                "answer": "Not on the channels they subscribe to. To reach those viewers as well, combine KICK Ads with in-stream ads, which sit inside the stream and are seen by every viewer."
+            }
+        ],
         "pageUrl": "https://gingerlive.io/kick-ads/",
         "moreInfoUrl": "https://gingerlive.io/resources/advertise-on-kick/",
         "contactUrl": "https://gingerlive.io/kick-ads/#contact"

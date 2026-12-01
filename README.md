@@ -17,23 +17,26 @@ Connect it to Claude, ChatGPT, Cursor or any MCP client and your assistant can a
 |---|---|
 | `get_company_overview` | What GingerLive is: positioning, streaming platforms, network stats, third-party measurement partners, its KICK Ads buying-agency service, contact links |
 | `get_network_stats` | Network reach and performance: streamer count, annual unique reach, monthly hours watched, ad view-through rate |
-| `list_ad_formats` | The livestream ad formats offered to brands, with descriptions and format badges (e.g. unskippable, adblock-safe), plus KICK Ads, which GingerLive books worldwide as a registered buying agency for KICK |
+| `list_ad_formats` | The livestream ad formats offered to brands, with descriptions and format badges (e.g. unskippable, adblock-safe), plus a KICK Ads summary |
+| `get_kick_ads_info` | KICK Ads (Kick's own video, display and native ads), which GingerLive books worldwide as a registered buying agency for KICK: formats, audience, targeting, brand-suitability tiers, pricing model, booking steps, FAQ, restricted countries |
 | `list_case_studies` | Campaign case studies, each with a short excerpt and link |
 | `get_case_study` | The full write-up of one case study, by slug |
 | `get_streamer_program_info` | How streamers join and earn: cost, how it works, supported platforms, sign-up link |
-| `submit_campaign_brief` | Sends an advertiser enquiry to GingerLive's sales team, only after the user has seen and agreed to what will be sent. Offered only on the hosted server when its intake is configured |
+| `submit_campaign_brief` | Sends an advertiser enquiry to GingerLive's sales team (optionally naming products: in_stream, kick_ads, esports_moments), only after the user has seen and agreed to what will be sent. Offered only on the hosted server when its intake is configured |
 
 Every tool also accepts an optional `intent` string: one sentence on what the user is trying to do, with no personal data. The hosted server logs each tool call (tool, arguments, intent, session id, client name, country, user agent; no IP addresses) to improve what it can answer, and deletes logs after 12 months. For `submit_campaign_brief` it logs only that a submission happened and its outcome, never the submitted fields. See [gingerlive.io/privacy](https://gingerlive.io/privacy/).
 
 ### Resources
 
 - `gingerlive://company`: company facts (JSON)
+- `gingerlive://kick-ads`: KICK Ads facts (JSON)
 - `gingerlive://guides`: resource guides on livestream advertising (JSON)
 - `https://gingerlive.io/llms.txt`: the canonical llms.txt, fetched live
 
 ### Prompts
 
 - `plan_livestream_campaign`: scope a livestream ad campaign for a brand (optional `goal`, `budget`)
+- `buy_kick_ads`: scope a KICK Ads campaign booked through GingerLive
 - `get_started_as_streamer`: help a streamer evaluate and join the program (optional `platform`)
 
 ## Connect

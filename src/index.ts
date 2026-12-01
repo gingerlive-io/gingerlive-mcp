@@ -164,7 +164,7 @@ Registry card: /.well-known/mcp.json
 Domain discovery (AI Catalog): https://gingerlive.io/.well-known/ai-catalog.json
 
 Read-only tools: get_company_overview, get_network_stats, list_ad_formats,
-list_case_studies, get_case_study, get_streamer_program_info.
+get_kick_ads_info, list_case_studies, get_case_study, get_streamer_program_info.
 Enquiry tool: submit_campaign_brief sends an advertiser enquiry to GingerLive's sales team
 (only after the user agreed; it is not offered while it is switched off).
 
@@ -209,7 +209,7 @@ const SERVER_CARD = {
   version: SERVER_VERSION,
   title: "GingerLive",
   // Same text as server.json (the registry entry): the schema caps it at 100 characters.
-  description: "GingerLive livestream ad formats, network reach stats, campaign case studies, and streamer program.",
+  description: "GingerLive livestream ad formats, KICK Ads booking, network stats, case studies and enquiries.",
   websiteUrl: "https://gingerlive.io",
   repository: { url: "https://github.com/gingerlive-io/gingerlive-mcp", source: "github" },
   icons: [
@@ -285,7 +285,7 @@ export default {
         $schema: "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
         name: "io.gingerlive/mcp",
         title: "GingerLive",
-        description: "GingerLive livestream ad formats, network reach stats, campaign case studies, and streamer program.",
+        description: "GingerLive livestream ad formats, KICK Ads booking, network stats, case studies and enquiries.",
         version: SERVER_VERSION,
         websiteUrl: "https://gingerlive.io",
         remotes: [{ type: "streamable-http", url: "https://mcp.gingerlive.io/mcp" }],

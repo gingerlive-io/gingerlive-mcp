@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.gingerlive/mcp",
   "title": "GingerLive",
-  "description": "GingerLive livestream ad formats, network reach stats, campaign case studies, and streamer program.",
-  "version": "0.4.0",
+  "description": "GingerLive livestream ad formats, KICK Ads booking, network stats, case studies and enquiries.",
+  "version": "0.5.0",
   "websiteUrl": "https://gingerlive.io",
   "remotes": [
     {

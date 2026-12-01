@@ -15,6 +15,8 @@
 export const BUDGET_BRACKETS = ["under_5k", "5k_to_20k", "20k_to_50k", "over_50k", "not_sure"] as const;
 export const BRIEF_PLATFORMS = ["Twitch", "Kick", "YouTube", "TikTok"] as const;
 export const BRIEF_LANGUAGES = ["en", "tr", "de", "es"] as const;
+export const BRIEF_PRODUCTS = ["in_stream", "kick_ads", "esports_moments"] as const;
+
 
 export interface BriefInput {
   name: string;
@@ -29,6 +31,7 @@ export interface BriefInput {
   markets?: string;
   platforms?: (typeof BRIEF_PLATFORMS)[number][];
   timeline?: string;
+  products?: (typeof BRIEF_PRODUCTS)[number][];
 }
 
 export type BriefOutcome =
@@ -188,6 +191,8 @@ export function createBriefSubmitter(
       markets: input.markets,
       platforms: input.platforms,
       timeline: input.timeline,
+      // The origin validates these and adds the product tag to the stored message after its checks.
+      products: input.products,
       client_name: context.clientName ?? "unknown",
       platform: detectPlatform(context),
       session_ref: (await sha256Hex(context.sessionId)).slice(0, 16),
