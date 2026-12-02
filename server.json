@@ -3,7 +3,7 @@
   "name": "io.gingerlive/mcp",
   "title": "GingerLive",
   "description": "GingerLive livestream ad formats, KICK Ads booking, network stats, case studies and enquiries.",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "websiteUrl": "https://gingerlive.io",
   "remotes": [
     {

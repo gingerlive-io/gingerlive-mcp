@@ -8,7 +8,7 @@ import data from "./data/agent-data.json";
 import type { UsageSink } from "./usage";
 import { BRIEF_LANGUAGES, BRIEF_PLATFORMS, BRIEF_PRODUCTS, BUDGET_BRACKETS, type BriefSubmitter } from "./brief";
 
-export const SERVER_VERSION = "0.5.1";
+export const SERVER_VERSION = "0.5.2";
 
 /** Wrap a JSON-serializable value in the MCP text-result envelope. */
 const json = (value: unknown) => ({
@@ -81,7 +81,12 @@ export function registerGingerLive(server: McpServer, logUsage?: UsageSink, subm
     const { logArgs, ...toolConfig } = config;
     server.registerTool(
       name,
-      { ...toolConfig, inputSchema: { ...config.inputSchema, intent: intentParam } },
+      {
+        ...toolConfig,
+        // annotations.title too: Claude's connector directory reads the title from annotations.
+        annotations: { title: toolConfig.title, ...toolConfig.annotations },
+        inputSchema: { ...config.inputSchema, intent: intentParam },
+      },
       async ({ intent, ...args }: { intent?: string; [key: string]: unknown }, extra) => {
         const started = Date.now();
         let isError = true;
